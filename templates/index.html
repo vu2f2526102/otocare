@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}OtoCare - Home{% endblock %}
+
+{% block content %}
+    <!-- Search / Hero Section -->
+    <section id="search" class="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <h2>Search for service cente   r/garage based on</h2>
+                <form action="{{ url_for('browse') }}" method="GET">
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" placeholder="Enter city or area">
+                    </div>
+                    <div class="form-group">
+                        <label for="issue">Issue</label>
+                        <input type="text" id="issue" name="issue" placeholder="e.g., oil change, brake repair">
+                    </div>
+                    <div class="form-group">
+                        <label for="brand">Brand</label>
+                        <input type="text" id="brand" name="brand" placeholder="e.g., Toyota, Honda">
+                    </div>
+                    <button type="submit" class="search-btn">Search</button>
+                </form>
+            </div>
+            <div class="advertisement">
+                <h3>Advertisement</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>About OtoCare</h2>
+            <p class="about-intro">
+                OtoCare connects car owners with trusted service centers and garages.
+                Find the best professionals near you, compare ratings, and book appointments effortlessly.
+            </p>
+
+            <!-- Mission / Key features -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Verified Mechanics</h4>
+                    <p>Every garage is thoroughly vetted and rated by real customers.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h4>Easy Booking</h4>
+                    <p>Pick a time slot that works for you and get instant confirmation.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tags"></i>
+                    <h4>Transparent Pricing</h4>
+                    <p>See service costs upfront - no hidden fees or surprises.</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Service Centers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10k+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4.8★</span>
+                    <span class="stat-label">Average Rating</span>
+                </div>
+            </div>
+
+            <!-- How it works -->
+            <div class="how-it-works">
+                <h3>How it works</h3>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-num">1</span>
+                        <p>Search for a center near you</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">2</span>
+                        <p>Book your appointment</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-num">3</span>
+                        <p>Get your car fixed & leave a review</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trusted Partners -->
+            <div class="trusted-partners">
+                <h3>Trusted Partners</h3>
+                <div class="partner-logos">
+                    <i class="fas fa-car"></i>
+                    <i class="fas fa-tools"></i>
+                    <i class="fas fa-cog"></i>
+                    <i class="fas fa-oil-can"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

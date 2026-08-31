@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OtoCare - Service Center & Garage Finder{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-left">
+            <a href="{{ url_for('index') }}" class="logo">Oto<span>Care</span></a>
+        </div>
+        <div class="header-right">
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            {% if session.user_id %}
+                <a href="{{ url_for('logout') }}" class="login-link">Logout ({{ session.username }})</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="login-link">Login</a>
+                <a href="{{ url_for('register') }}" class="signup-link">Sign Up</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- Non-sticky navigation -->
+    <nav class="main-nav">
+        <a href="{{ url_for('index') }}#about">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer (not sticky) -->
+    <footer class="site-footer">
+        <p>&copy; 2026 OtoCare. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
